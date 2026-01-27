@@ -64,7 +64,9 @@ Undergraduate education in physics and mathematics, complemented by teaching exp
 
 News & Updates
 --------
-09.2025-12.2025: served on the international program committee at IEEE VR 26. Thank you very much for your trust!
+01.2026: 1 TVCG paper and 1 Tutorial accepted at [IEEE VR 2026](https://ieeevr.org/2026/)! See you in Korea!
+
+09.2025-01.2026: served on the international program committee at IEEE VR 26. Thank you very much for your trust!
 
 10.2025-12.2025: conducted a research stay at the [HIT Lab](https://www.hitlabnz.org/) in Christchurch, New Zealand. Thank you for hosting me!
 

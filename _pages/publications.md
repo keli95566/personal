@@ -10,6 +10,63 @@ author_profile: true
 
 <link rel="stylesheet" href="../assets/css/publication_main.css">
 
+## 2026
+<div class="publication">
+  <img src="../images/golf_putting_short_teaser.gif"
+      alt="RF4XR" 
+      style="float: left; margin-right: 10px; height:190px;"/>
+
+  <div class="title">Mixed Reality Golf Putting: A Comparative Analysis of Golf Putting Performance in Real, Virtual, and Augmented Virtuality Environments</div>
+
+  <div class="authors">
+    Felix Steiner, <span class="author jw"><a>Ke Li</a></span>, Fabian Räthel, Frank Steinicke
+  </div>
+
+  <span class="venue">
+    <a href="https://ieeevr.org/2026/">Accepted/To appear at 2026 IEEE Transaction on Visualization and Computer Graphics (TVCG) </a>
+  </span>
+
+  <div>
+    <span class="tag"><a href="">Paper (Coming Soon)</a></span>
+  </div>
+
+  <div> Immersive technologies can enhance sports training, but  VR often lacks realistic, multisensory feedback. We developed a MR golf putting simulator combining real equipment with a virtual environment, testing three conditions: real-world, VR, and augmented virtuality (AV), which displays users’ limbs, putter, and ball via video passthrough.
+
+  </div>
+
+  <br>
+</div>
+
+
+<div class="publication">
+  <img src="../images/VR26_Tutorial_MJ_Teaser.png"
+      alt="RF4XR" 
+      style="float: left; margin-right: 10px; height:190px;"/>
+
+  <div class="title">A Practical Guide on Building Embodied Intelligent Virtual Agent for XR Research and Applications</div>
+
+  <div class="authors">
+    Frank Steinicke, <span class="author jw"><a>Ke Li</a></span>, Sebastian Rings, Kangsoo Kim, Susanne Schmidt 
+  </div>
+
+
+  <span class="venue">
+    <a href="https://ieeevr.org/2026/">To Appear at IEEE VR 2026 Tutorial Session</a>
+  </span>
+
+  <div>
+    <span class="tag"><a href="https://github.com/uhhhci/intelligent-virtual-agent-sdk">Code</a></span>/
+    <span class="tag"><a href="https://discord.gg/8htTx9SnB4">Discord</a></span>/
+    <span class="tag"><a href="https://sites.google.com/view/ivas-ieee-vr-2026-tutorial/home">Tutorial Page </a></span> 
+  </div>
+
+  <div>  As interest in anthropomorphic embodied IVAs rapidly grows across research and application domains, this tutorial an opportunity to learn the essential theories, frameworks, and practical skills needed to initiate XR research around embodied IVAs.
+
+  </div>
+
+  <br>
+</div>
+
 ## 2025
 
 <div class="publication">
@@ -104,6 +161,37 @@ author_profile: true
 
   <div>
     This technical demo explores multimodal information processing techniques (e.g.facial expression, body actions) to enable intelligent virtual agents for natural human–AI communication in immersive extended reality environments.
+  </div>
+
+  <br>
+</div>
+
+
+<div class="publication">
+  <img src="../images/IEEEVR25_RF4XR_Tutorial.jpg"
+      alt="RF4XR" 
+      style="float: left; margin-right: 10px; height:185px;"/>
+
+  <div class="title">RF4XR:A Practical Guide to Radiance Fields for XR Research and Applications
+</div>
+
+  <div class="authors">    
+    <span class="author"><a href="https://mugichoko445.github.io/">Shohei Mori</a></span>,
+    <span class="author jw"><a>Ke Li</a></span>,
+    <span class="author"><a href="https://llien30.github.io/">Mana Masuda</a></span>
+  </div>
+
+  <span class="venue">
+    <a href="https://ieeevr.org/2025/contribute/tutorials/">IEEE VR 2025 Tutorial  </a>
+  </span>
+
+  <div>
+    <span class="tag"><a href="https://ieeexplore.ieee.org/abstract/document/10972434/">Tutorial Abstract</a></span>/
+    <span class="tag"><a href="https://github.com/mediated-reality/awesome-rf4xr">Awesome RF4XR Repo</a></span>/
+    <span class="tag"><a href="https://mediated-reality.github.io/rf4xr/vr25tutorial/">Project Page </a></span> 
+  </div>
+
+  <div> This tutorial provided an opportunity for learning the basics to "start with" future XR research around the topic. Namely, the attendees learned the principles of view synthesis using machine learning technology and practical aspects of implementations using open-source projects. It also provided discussions and networking with VR attendees who share the same interests.
   </div>
 
   <br>
@@ -225,6 +313,7 @@ author_profile: true
   </div>
 
 </div>
+
 
 ## 2024
 
