@@ -64,6 +64,18 @@ Undergraduate education in physics and mathematics, complemented by teaching exp
 
 News & Updates
 --------
+05.2026: Gave an invited demo of an intelligent virtual agent built with Gemini Live Agent and RAG at the Conference on Human Rights in Immersive Realities (XR) at the Council of Europe in Strasbourg, France. Contributed to discussions on human rights in the metaverse.
+
+05.2026: Gave an invited talk at the HIDA PhD Kick-off Days in Berlin ([HIDA](https://www.helmholtz-hida.de/): Helmholtz Information & Data Science Academy), reflecting on my PhD journey and academic career so far. See the full extended interview [here](https://www.helmholtz-hida.de/en/hida-news/maschinen-werden-sich-den-menschen-anpassen/).
+
+04.2026: Our anthropomorphic AI toolkit was nominated for the [Laval Virtual Award 2026](https://laval-virtual.com/en/the-2026-laval-virtual-awards-selection/) in the *Developer and Authoring Toolkits* category. It was also simultaneously accepted in the *#Revolution* category, where we won a free exhibition slot in Laval, France.
+
+04.2026: Gave an invited keynote talk at the Shenzhen University School of Design and Art, titled *"Dreaming with AI"* (on generative AI, world models, and 3D Gaussian Splatting).
+
+03.2026: Submission of the first version of my indie game *Dreamcore Walking Simulator* to the 1st World Lab Game Jam received an Honorable Mention, following my earlier submission *Snow After Us* to the winter competition which received 3rd place.
+
+03.2026: Co-organized and held a [tutorial at IEEE VR 2026](https://sites.google.com/view/ivas-ieee-vr-2026-tutorial/home) with more than 40 participants. Had a great time in Daegu!
+
 01.2026: 1 TVCG paper and 1 Tutorial accepted at [IEEE VR 2026](https://ieeevr.org/2026/)! See you in Korea!
 
 09.2025-01.2026: served on the international program committee at IEEE VR 26. Thank you very much for your trust!
@@ -112,6 +124,14 @@ News & Updates
 
 Invited Talks
 --------
+
+05.2026: Conference on Human Rights in Immersive Realities (XR), Council of Europe, Strasbourg, France; invited demo of an intelligent virtual agent built with Gemini Live Agent and RAG.
+
+05.2026: [HIDA PhD Kick-off Days](https://www.helmholtz-hida.de/en/hida-news/maschinen-werden-sich-den-menschen-anpassen/), Berlin, Germany; *Reflections on my PhD Journey and Academic Career*.
+
+04.2026: Shenzhen University, School of Design and Art, Shenzhen, China; Keynote: *"Dreaming with AI"* — on generative AI, world models, and 3D Gaussian Splatting.
+
+03.2026: [IVAS Tutorial at IEEE VR 2026](https://sites.google.com/view/ivas-ieee-vr-2026-tutorial/home), Daegu, South Korea; *Intelligent Virtual Agent Systems*.
 
 01.07.2025: 4th General Assembly of PRESENCE, Amsterdam, Netherlands, *Intelligent Virtual Human Tehnology*.
 

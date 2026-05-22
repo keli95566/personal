@@ -1,8 +1,10 @@
 # main links links
 main:
-  - title: "Research"
-    url: /publications/
 
+  - title: "Featured Publications"
+    url: /featured_works/
+  - title: "All Research Work"
+    url: /publications/
   # - title: "Talks"
   #   url: /talks/    
 
