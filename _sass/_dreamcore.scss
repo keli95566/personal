@@ -1,0 +1,358 @@
+/* ==========================================================================
+   DREAMCORE THEME OVERRIDE
+   Matches the look of dreamcoreXRLabs (https://cocolinux0101.github.io/dreamcoreXRLabs/)
+   "Technical artist. Dreamcore, rendered."
+   Imported last so it wins over the base Minimal Mistakes styles.
+   ========================================================================== */
+
+// brand tokens (mirrors the tech-art site's design system)
+$dc-bg            : #050607;
+$dc-surface       : #0B0D10;
+$dc-ink           : #E8ECEF;
+$dc-ink-muted     : rgba(232, 236, 239, 0.55);
+$dc-glow          : #8FE0F0;   // cyan
+$dc-deep-blue     : #4A6BD8;
+$dc-border        : rgba(255, 255, 255, 0.10);
+$dc-border-hover  : rgba(143, 224, 240, 0.35);
+
+$dc-glow-sm       : 0 0 16px rgba(143, 224, 240, 0.18);
+$dc-glow-md       : 0 0 40px rgba(143, 224, 240, 0.25);
+$dc-text-glow     : 0 0 12px rgba(143, 224, 240, 0.20);
+
+/* ----- base canvas: near-black with a faint cyan dream-haze ----- */
+html { background-color: $dc-bg; }
+
+body {
+  background-color: $dc-bg;
+  background-image:
+    radial-gradient(1100px 600px at 78% -8%, rgba(143, 224, 240, 0.07), transparent 60%),
+    radial-gradient(900px 500px at 5% 105%, rgba(74, 107, 216, 0.07), transparent 60%);
+  background-attachment: fixed;
+  color: $dc-ink;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(143, 224, 240, 0.30); color: #fff; }
+
+/* ----- display typography: pixel-terminal headings with a cyan glow ----- */
+h1, h2, h3, h4, h5, h6,
+.page__title, .archive__item-title, .page__hero-title {
+  font-family: "VT323", "Courier New", monospace;
+  color: $dc-ink;
+  letter-spacing: 0.01em;
+  text-shadow: $dc-text-glow;
+}
+
+.page__title, h1 { letter-spacing: 0.02em; }
+
+/* the masthead wordmark / site name */
+.site-title, .greedy-nav .site-title {
+  font-family: "VT323", "Courier New", monospace !important;
+  font-size: 1.5em;
+  color: $dc-ink !important;
+  text-shadow: $dc-text-glow;
+}
+
+/* ----- links: cyan, glow on hover ----- */
+a {
+  color: $dc-glow;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+
+  &:visited { color: mix($dc-deep-blue, $dc-glow, 40%); }
+  &:hover,
+  &:focus {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(143, 224, 240, 0.55);
+  }
+}
+
+/* keep body copy comfortable in the typewriter face */
+.page__content {
+  p, li, dl, table { line-height: 1.75; }
+  p, li { color: $dc-ink; }
+}
+
+/* ----- masthead / navigation ----- */
+.masthead {
+  background-color: rgba(5, 6, 7, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+  border-bottom: 1px solid $dc-border;
+  box-shadow: 0 1px 0 rgba(143, 224, 240, 0.10);
+}
+
+.greedy-nav {
+  background: transparent;
+
+  a { color: $dc-ink; &:hover { color: $dc-glow; } }
+
+  .visible-links a:before { background: $dc-glow; height: 2px; }
+
+  .hidden-links {
+    background: $dc-surface;
+    border: 1px solid $dc-border;
+    box-shadow: $dc-glow-sm;
+    a:hover { color: $dc-glow; background: rgba(143, 224, 240, 0.08); }
+    &:after { border-color: $dc-surface transparent; }
+  }
+
+  button {
+    background: transparent;
+    border: 1px solid $dc-border;
+    border-radius: 6px;
+    padding: 8px 10px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: rgba(143, 224, 240, 0.08);
+      border-color: $dc-border-hover;
+      box-shadow: $dc-glow-sm;
+    }
+
+    .navicon,
+    .navicon:before,
+    .navicon:after { background: $dc-glow; }
+  }
+}
+
+/* ----- author sidebar: glowing avatar + dark link card ----- */
+.author__avatar img {
+  border: 1px solid $dc-border-hover !important;
+  box-shadow: $dc-glow-md;
+}
+
+.author__name { font-family: "VT323", "Courier New", monospace; }
+.author__bio  { color: $dc-ink-muted; }
+
+.author__urls {
+  background: $dc-surface;
+  border: 1px solid $dc-border;
+  box-shadow: $dc-glow-sm;
+
+  &:before { border-color: $dc-border transparent; }
+  &:after  { border-color: $dc-surface transparent; }
+
+  a {
+    color: $dc-ink;
+    &:hover { color: $dc-glow; text-decoration: none; }
+  }
+
+  .fa, .fab, .fas, .far, .ai { color: $dc-glow; }
+}
+
+/* ----- blockquotes: cyan glow rail ----- */
+blockquote {
+  border-left: 3px solid $dc-glow;
+  background: rgba(143, 224, 240, 0.05);
+  box-shadow: inset 0 0 24px rgba(143, 224, 240, 0.06);
+  color: $dc-ink-muted;
+  border-radius: 0 2px 2px 0;
+}
+
+/* ----- code ----- */
+code, pre, tt {
+  font-family: "JetBrains Mono", Monaco, Consolas, monospace;
+}
+pre, .highlight, div.highlighter-rouge {
+  background-color: $dc-surface;
+  border: 1px solid $dc-border;
+}
+code {
+  background-color: rgba(143, 224, 240, 0.08);
+  color: $dc-glow;
+}
+
+/* ----- buttons: pill with cyan edge-glow ----- */
+.btn,
+.btn--primary {
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  border: 1px solid $dc-border-hover;
+  background: rgba(143, 224, 240, 0.10);
+  color: $dc-glow;
+  box-shadow: $dc-glow-sm;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(143, 224, 240, 0.18);
+    color: #fff;
+    box-shadow: $dc-glow-md;
+  }
+}
+
+/* ----- archive / publication list items ----- */
+.archive__item-title a { color: $dc-ink; &:hover { color: $dc-glow; } }
+.archive__item-excerpt { color: $dc-ink-muted; }
+.archive__subtitle { border-bottom: 1px solid $dc-border; color: $dc-glow; }
+
+.page__meta, .page__meta-readtime, .page__date { color: $dc-ink-muted; }
+
+hr { border: 0; border-top: 1px solid $dc-border; }
+
+/* ----- tables ----- */
+table { color: $dc-ink; }
+th { background: $dc-surface; border-color: $dc-border; color: $dc-glow; }
+td { border-color: $dc-border; }
+tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+
+/* ----- footer ----- */
+.page__footer {
+  background-color: $dc-surface;
+  border-top: 1px solid $dc-border;
+  color: $dc-ink-muted;
+  a { color: $dc-ink-muted; &:hover { color: $dc-glow; } }
+}
+.page__footer-follow .social-icons .fa,
+.page__footer-follow a { color: $dc-ink-muted; &:hover { color: $dc-glow; } }
+
+/* ----- notices ----- */
+.notice, .notice--info, .notice--primary {
+  background-color: rgba(143, 224, 240, 0.06);
+  border-left-color: $dc-glow;
+  color: $dc-ink;
+}
+
+/* ----- custom publications list (assets/css/publication_main.css) -----
+   Uses !important to win over publication_main.css, which the publications
+   page loads after main.css. */
+.publication {
+  padding-bottom: 48px;
+
+  // wider gap between the floated teaser image and the text (inline style is 10px)
+  img {
+    margin-right: 32px !important;
+    margin-bottom: 10px;
+  }
+
+  .title {
+    font-family: "VT323", "Courier New", monospace;
+    font-size: 1.35em;
+    letter-spacing: 0.01em;
+    color: $dc-ink !important;
+    text-shadow: $dc-text-glow;
+  }
+  .authors { color: $dc-ink-muted !important; }
+  .tag a { color: $dc-glow; }
+}
+span.venue,
+span.venue a:link,
+span.venue a:visited { color: #7fd6c0 !important; } // soft teal, on-theme
+span.highlight,
+span.highlight a:link,
+span.highlight a:visited { color: #ff9ab0 !important; }
+span.award { color: #ff9ab0 !important; }
+
+/* ----- the "Technical art" cross-link pill in the about page ----- */
+.dc-techart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0.4em 0 0.2em;
+  padding: 0.55em 1.1em;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $dc-glow;
+  text-decoration: none;
+  border: 1px solid $dc-border-hover;
+  border-radius: 999px;
+  background: rgba(143, 224, 240, 0.08);
+  box-shadow: $dc-glow-sm;
+  transition: all 0.25s ease;
+
+  &:hover {
+    color: #fff;
+    background: rgba(143, 224, 240, 0.16);
+    box-shadow: $dc-glow-md;
+    text-shadow: 0 0 10px rgba(143, 224, 240, 0.55);
+  }
+}
+
+/* ==========================================================================
+   INTERACTIVE HOVER HIGHLIGHT (inspired by the rf4xr / Hype-XR workshop pages)
+   Hovering a paragraph or list item gives it a soft cyan highlight. Equal
+   padding + negative margin keeps text in place (no layout shift on hover).
+   ========================================================================== */
+.page__content p,
+.page__content li,
+.archive p,
+.archive li {
+  padding: 0.15em 0.5em;
+  margin-left: -0.5em;
+  margin-right: -0.5em;
+  border-radius: 6px;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.page__content p:hover,
+.page__content li:hover,
+.archive p:hover,
+.archive li:hover {
+  background: rgba(143, 224, 240, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(143, 224, 240, 0.14);
+}
+
+/* ==========================================================================
+   WIDER CONTENT — reclaim the empty right-sidebar slot on large screens
+   so text expands horizontally instead of leaving a big right margin.
+   ========================================================================== */
+@media (min-width: 925px) {            // $large breakpoint
+  #main { max-width: 1500px; }
+
+  .page,
+  .archive {
+    width: auto !important;
+    float: none !important;
+    overflow: hidden;                  // BFC: fill the width beside the floated sidebar
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 2.5em;
+  }
+}
+
+/* ==========================================================================
+   MOBILE / SMALL SCREENS
+   ========================================================================== */
+@media (max-width: 600px) {
+
+  /* publication teasers: stop floating, go full-width and stack above the text
+     (the source uses inline float + fixed pixel heights, hence !important) */
+  .publication {
+    padding-bottom: 32px;
+
+    img {
+      float: none !important;
+      display: block;
+      width: 100% !important;
+      max-width: 420px;
+      height: auto !important;
+      margin: 0 auto 14px !important;
+    }
+
+    .title { font-size: 1.5em; }
+    .offset-1, .offset-2 { padding-top: 0 !important; }
+  }
+
+  /* keep long titles/links from forcing horizontal scroll */
+  .page__content {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .page__content a { word-break: break-word; }
+
+  /* code/pre scroll instead of overflowing the viewport */
+  pre, .highlight { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* tap-friendly nav spacing */
+  .greedy-nav .visible-links a { padding: 0.35em 0; }
+
+  /* slightly tighter display headings so they don't wrap awkwardly */
+  h1, .page__title { font-size: 2.2em; }
+}
+
+/* avatar a touch smaller on phones so the bio sits higher */
+@media (max-width: 480px) {
+  .author__avatar img { max-width: 140px; }
+}

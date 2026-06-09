@@ -5,6 +5,10 @@ main:
     url: /featured_works/
   - title: "All Research Work"
     url: /publications/
+  - title: "News"
+    url: /news/
+  - title: "Technical Art ↗"
+    url: https://cocolinux0101.github.io/dreamcoreXRLabs/
   # - title: "Talks"
   #   url: /talks/    
 
