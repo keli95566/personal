@@ -7,9 +7,22 @@ author_profile: true
 
 News & Updates
 --------
-**06.2026:** Our workshop **[hype-XR](https://mediated-reality.github.io/rf4xr/hype-xr2026/)** (Hybrid Photorealistic Environments for XR) was accepted at **IEEE ISMAR 2026**! Co-organized with Shohei Mori, Mana Masuda, and Susanne Schmidt.
+**02.2026-08.2026** Served as an international program committee member at ISMAR 2026. 
 
-**06.2026:** I will give a keynote talk *"Dreaming in Space with AI"* at the **Surreality 2.0 MRxAI exhibition** in Hong Kong and Guangzhou.
+**08.2026:** Invited as a speaker at the **[VR Summit](https://vrs.ruhr-uni-bochum.de/)** ("Real Minds in Virtual Worlds") in Bochum, Germany, October 12-13, 2026.
+
+**08.2026:** One research demo accepted at **ACM SUI 2026**:
+  - *A First Prototype of the MetaMaterialVerse: Immersive Analytics for Porous Materials in Virtual Reality* — Youngseo Yu, Ke Li, Frank Steinicke
+
+**08.2026:** Two contributions accepted at **IEEE ISMAR 2026**:
+  - *BoredomVRoom: A TOVA-Inspired VR Task for Boredom Induction* — Francesco Musolino, Lucie Wittig, Ke Li, Michele Fiorentino, Frank Steinicke (conference paper)
+  - *Realism in Virtual Humans: From Fidelity to Human Responses* — Michael Wiesing, Victoria Interrante, Katja Zibrek, Anthony Steed, Ke Li (Hype-XR workshop paper)
+
+**06.2026:** Invited to and attended the [Dagstuhl Seminar 26262](https://www.dagstuhl.de/en/seminars/seminar-calendar/seminar-details/26262) *"Virtual Bodies for Real Humans – Avatars, Sensations, Emotions and Brains"* at Schloss Dagstuhl, Germany.
+
+**06.2026:** Our workshop **[hype-XR](https://mediated-reality.github.io/rf4xr/hype-xr2026/)** (Hyperrealism in XR in the Era of Radiance Fields) was accepted at **IEEE ISMAR 2026**! Co-organized with Shohei Mori, Mana Masuda, and Susanne Schmidt.
+
+**06.2026:** Gave an invited artist talk *"Dreaming in Space with AI"* at the **Surreality 2.0 MRxAI exhibition** in Hong Kong and Guangzhou.
 
 **05.2026:** Gave an invited demo of an intelligent virtual agent built with Gemini Live Agent and RAG at the Conference on Human Rights in Immersive Realities (XR) at the Council of Europe in Strasbourg, France. Contributed to discussions on human rights in the metaverse.
 
@@ -36,8 +49,6 @@ News & Updates
   - TVCG (8% acceptance rate): [*Radiance Fields in XR: A Survey on How Radiance Fields are Envisioned and Addressed for XR Research*](https://arxiv.org/abs/2508.04326) 
   - Research demo: *A Conversational Virtual Agent with Physics-based Interactive Behaviour* (Come and check out the first embodied anthropomorphic intelligent virtual agent that can react to real-time physics-based events in standalone immersive VR experiences!)
   -  UNAI workshop paper: *Nuance in Non-Verbal Communication: How Emotional Granularity Impacts Perception of Intelligent Virtual Agents in Virtual Reality*
-
-
 
 **08.03.2025:** Presented the technical demo: [I Hear, See, Speak & Do: Bringing Multimodal Information Processing to Intelligent Virtual Agents for Natural Human-AI Communication](https://www.youtube.com/watch?v=BTKCyC0GgXg&feature=youtu.be) where over 50 participants spoke and interacted with an intelligent virtual agent representing myself in immersive VR!
 

@@ -64,13 +64,22 @@ Undergraduate education in physics and mathematics, complemented by teaching exp
 
 ### 📰 Recent News
 
+**02.2026-08.2026** Served as an international program committee member at ISMAR 2026. 
+
+*08.2026:** Invited as a speaker at the **[VR Summit](https://vrs.ruhr-uni-bochum.de/)** ("Real Minds in Virtual Worlds") in Bochum, Germany, October 12-13, 2026.
+
+**08.2026:** One research demo accepted at **ACM SUI 2026**:
+  - *A First Prototype of the MetaMaterialVerse: Immersive Analytics for Porous Materials in Virtual Reality* : Youngseo Yu, Ke Li, Frank Steinicke
+
+**08.2026:** Two contributions accepted at **IEEE ISMAR 2026**:
+  - *BoredomVRoom: A TOVA-Inspired VR Task for Boredom Induction* : Francesco Musolino, Lucie Wittig, Ke Li, Michele Fiorentino, Frank Steinicke (conference paper)
+  - *Realism in Virtual Humans: From Fidelity to Human Responses* : Michael Wiesing, Victoria Interrante, Katja Zibrek, Anthony Steed, Ke Li (Hype-XR workshop paper)
+
+**06.2026:** Invited to and attended the [Dagstuhl Seminar 26262](https://www.dagstuhl.de/en/seminars/seminar-calendar/seminar-details/26262) *"Virtual Bodies for Real Humans – Avatars, Sensations, Emotions and Brains"* at Schloss Dagstuhl, Germany.
+
 06.2026: Our workshop **[hype-XR](https://mediated-reality.github.io/rf4xr/hype-xr2026/)** was accepted at IEEE ISMAR 2026, co-organized with Shohei Mori, Mana Masuda, and Susanne Schmidt.
 
-06.2026: I will give a keynote talk *"Dreaming in Space with AI"* at the Surreality 2.0 MRxAI exhibition in Hong Kong and Guangzhou.
-
-05.2026: Gave an invited demo of an intelligent virtual agent built with Gemini Live Agent and RAG at the Conference on Human Rights in Immersive Realities (XR) at the Council of Europe in Strasbourg, France.
-
-05.2026: Gave an invited talk at the HIDA PhD Kick-off Days in Berlin ([HIDA](https://www.helmholtz-hida.de/): Helmholtz Information & Data Science Academy), reflecting on my PhD journey and academic career so far.
+06.2026: Gave an invited artist talk *"Dreaming in Space with AI"* at the Surreality 2.0 MRxAI exhibition in Hong Kong and Guangzhou.
 
 04.2026: Our anthropomorphic AI toolkit was nominated for the [Laval Virtual Award 2026](https://laval-virtual.com/en/the-2026-laval-virtual-awards-selection/) in the *Developer and Authoring Toolkits* category.
 
