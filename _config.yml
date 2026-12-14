@@ -73,18 +73,18 @@ social:
 
 # Analytics
 analytics:
-  provider               :  "google-universal" # false (default), "google", "google-universal", "custom"
+  provider               :  false # false (default), "google", "google-universal", "custom"
   google:
     tracking_id          :
 
 
 # Site Author
 author:
-  name             : "Dr.rer.nat. Ke Li"
-  avatar           : "avatar.jpg"
-  bio              : "There is no easy way from the earth to the star"
+  name             : "Dr. rer. nat. Ke Li"
+  avatar           : "avatar.webp"
+  bio              : "There is no easy way from Earth to the stars"
   location         : #"Location"
-  employer         :
+  employer         : "University of Hamburg"
   pubmed           : 
   googlescholar    : https://scholar.google.com/citations?user=7tSOT2oAAAAJ&hl=en&authuser=1
   email            : "ke.li@uni-hamburg.de"
@@ -102,7 +102,7 @@ author:
   instagram        :
   impactstory      : #"https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
   lastfm           :
-  linkedin         : 
+  linkedin         : "keli1"
   orcid            : #"http://orcid.org/yourorcidurl"
   pinterest        :
   soundcloud       :

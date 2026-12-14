@@ -9,7 +9,8 @@
 $dc-bg            : #050607;
 $dc-surface       : #0B0D10;
 $dc-ink           : #E8ECEF;
-$dc-ink-muted     : rgba(232, 236, 239, 0.55);
+$dc-soft          : #AAB3BA;   // running text
+$dc-ink-muted     : #7F8A93;   // dates, captions
 $dc-glow          : #8FE0F0;   // cyan
 $dc-deep-blue     : #4A6BD8;
 $dc-border        : rgba(255, 255, 255, 0.10);
@@ -19,8 +20,11 @@ $dc-glow-sm       : 0 0 16px rgba(143, 224, 240, 0.18);
 $dc-glow-md       : 0 0 40px rgba(143, 224, 240, 0.25);
 $dc-text-glow     : 0 0 12px rgba(143, 224, 240, 0.20);
 
+$dc-measure       : 1160px;    // shared width of nav, sidebar + content
+$dc-gutter        : 1.5rem;
+
 /* ----- base canvas: near-black with a faint cyan dream-haze ----- */
-html { background-color: $dc-bg; }
+html { background-color: $dc-bg; overflow-x: hidden; }
 
 body {
   background-color: $dc-bg;
@@ -30,63 +34,164 @@ body {
   background-attachment: fixed;
   color: $dc-ink;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;                    // teaser light may spill past the edge
 }
 
 ::selection { background: rgba(143, 224, 240, 0.30); color: #fff; }
 
-/* ----- display typography: pixel-terminal headings with a cyan glow ----- */
-h1, h2, h3, h4, h5, h6,
-.page__title, .archive__item-title, .page__hero-title {
+/* ----- type -----
+   VT323 is a display face: page titles, section titles, years, the name.
+   Everything meant to be read is IBM Plex Sans. */
+html { font-size: 16px; }
+
+h1, h2, h3, h4, h5, h6 { color: $dc-ink; }
+
+.page .page__title,
+.archive .page__title,
+.page__content h2,
+.archive > h2,
+.site-title {
   font-family: "VT323", "Courier New", monospace;
+  font-weight: 400;                    // the face has a single weight
   color: $dc-ink;
-  letter-spacing: 0.01em;
-  text-shadow: $dc-text-glow;
+}
+.page .page__title,
+.archive .page__title { margin: 0 0 2rem; font-size: 3.5rem; line-height: 0.95; }
+.page__content h2,
+.archive > h2 { margin: 4.5rem 0 1.5rem; padding: 0; font-size: 2.25rem; line-height: 1; }
+.page__content h2::after { display: none; }
+.archive > .page__title + h2 { margin-top: 0; }
+
+/* the menu already says which page this is: keep the title for screen readers only */
+.page .page__title--hidden,
+.archive .page__title--hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-.page__title, h1 { letter-spacing: 0.02em; }
-
-/* the masthead wordmark / site name */
-.site-title, .greedy-nav .site-title {
-  font-family: "VT323", "Courier New", monospace !important;
-  font-size: 1.5em;
-  color: $dc-ink !important;
-  text-shadow: $dc-text-glow;
-}
-
-/* ----- links: cyan, glow on hover ----- */
-a {
+/* ----- links: the only cyan on the page ----- */
+a,
+.archive a,
+.page__content a {
   color: $dc-glow;
-  transition: color 0.2s ease, text-shadow 0.2s ease;
+  text-decoration: none;
+  border-bottom: 0;
+  transition: color 0.15s ease;
 
-  &:visited { color: mix($dc-deep-blue, $dc-glow, 40%); }
-  &:hover,
-  &:focus {
-    color: #fff;
-    text-shadow: 0 0 10px rgba(143, 224, 240, 0.55);
+  &:visited { color: $dc-glow; }
+  &:hover { color: #fff; text-decoration: underline; text-underline-offset: 0.2em; }
+  &:focus-visible { outline: 2px solid $dc-glow; outline-offset: 3px; border-radius: 2px; }
+}
+
+/* ----- reading text ----- */
+.page__content, .archive {
+  color: $dc-soft;
+
+  p, li, dd { font-size: 1rem; line-height: 1.65; }
+  p { margin: 0 0 1.1em; }
+  strong, b { font-weight: 600; color: $dc-ink; }
+  > p { max-width: 68ch; }
+
+  .lead { margin-bottom: 1.25rem; max-width: 34em; font-size: 1.25rem; line-height: 1.5; color: $dc-ink; }
+}
+
+/* ----- dated lists (news, experience, funding): dates left, text right ----- */
+.page__content dl, .archive dl {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  margin: 0;
+
+  dt { grid-column: 1; margin: 0; font-size: 0.9375rem; font-weight: 400; line-height: 1.76; color: $dc-ink-muted; }
+  dd { grid-column: 2; margin: 0 0 1.15rem; max-width: 66ch; }
+  dd p { margin: 0 0 0.2rem; }
+  dd ul { margin: 0.3rem 0 0; padding-left: 1.1em; }
+  dd li { margin: 0 0 0.3rem; }
+
+  // hover: the row lights up the way a publication does. The light belongs to the dd and reaches left under the date.
+  dt { position: relative; z-index: 1; transition: color 0.25s ease, text-shadow 0.25s ease; }
+  dd {
+    position: relative;
+    z-index: 0;
+    transition: color 0.25s ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -0.575rem; right: -1.5rem; bottom: -0.575rem; left: -10rem;
+      border-radius: 6px;
+      background:
+        radial-gradient(22rem 100% at 0 50%, rgba(143, 224, 240, 0.17), transparent),
+        linear-gradient(90deg, rgba(74, 107, 216, 0.16), transparent 85%);
+      opacity: 0;
+      transition: opacity 0.3s ease;         // it also catches the mouse, so there is no dark gap between rows
+    }
+    strong {
+      padding: 0.1em;
+      margin: 0 -0.1em;
+      border-radius: 2px;
+      background: linear-gradient(rgba(143, 224, 240, 0.24), rgba(143, 224, 240, 0.24)) no-repeat 0 0 / 0% 100%;
+      -webkit-box-decoration-break: clone;
+              box-decoration-break: clone;
+      transition: background-size 0.35s ease;
+    }
   }
 }
-
-/* keep body copy comfortable in the typewriter face */
-.page__content {
-  p, li, dl, table { line-height: 1.75; }
-  p, li { color: $dc-ink; }
+@mixin dated-row-lit {
+  color: $dc-ink;
+  &::before { opacity: 1; }
+  strong { background-size: 100% 100%; }
 }
+@mixin dated-date-lit { color: $dc-glow; text-shadow: $dc-text-glow; }
+
+@media (hover: hover) {
+  .page__content dl, .archive dl {
+    dt:hover { @include dated-date-lit; }
+    dt:has(+ dd:hover) { @include dated-date-lit; }      // separate: a browser without :has() drops the whole rule
+    dt:hover + dd, dd:hover { @include dated-row-lit; }
+  }
+}
+.page__content dl, .archive dl {             // keyboard: while a link in the row has focus
+  dt:has(+ dd:focus-within) { @include dated-date-lit; }
+  dd:focus-within { @include dated-row-lit; }
+}
+.page__content .more { margin: 0.4rem 0 0 8.5rem; }
+
+/* ----- home: one still picture of all the research -----
+   The picture has a transparent background and already dissolves at its edges.
+   It is as wide as the text below it, so it stays a quiet strip. */
+.page__content .dream {
+  max-width: 44rem;
+  margin: -0.5rem 0 1.5rem;
+
+  img { display: block; width: 100%; height: auto; border-radius: 0; }
+}
+.page__content .dream ~ .lead,
+.page__content .dream ~ .lead + p { max-width: 44rem; }
 
 /* ----- masthead / navigation ----- */
 .masthead {
-  background-color: rgba(5, 6, 7, 0.85);
-  -webkit-backdrop-filter: blur(8px);
-          backdrop-filter: blur(8px);
-  border-bottom: 1px solid $dc-border;
-  box-shadow: 0 1px 0 rgba(143, 224, 240, 0.10);
+  background: transparent;
+  border-bottom: 0;
+
+  &__inner-wrap { max-width: $dc-measure; padding: 1.25rem $dc-gutter; }
 }
 
 .greedy-nav {
   background: transparent;
 
-  a { color: $dc-ink; &:hover { color: $dc-glow; } }
+  a { color: $dc-soft; &:visited { color: $dc-soft; } &:hover { color: #fff; text-decoration: none; } }
 
-  .visible-links a:before { background: $dc-glow; height: 2px; }
+  .visible-links {
+    a { margin: 0 2rem 0 0; padding: 0.4rem 0; font-size: 1rem; }
+    a:before { display: none; }
+    a[aria-current] { color: $dc-ink; box-shadow: 0 2px 0 $dc-glow; }
+  }
+  .masthead__menu-item--lg { padding-right: 0; font-weight: 400; }
 
   .hidden-links {
     background: $dc-surface;
@@ -115,29 +220,31 @@ a {
   }
 }
 
-/* ----- author sidebar: glowing avatar + dark link card ----- */
-.author__avatar img {
-  border: 1px solid $dc-border-hover !important;
-  box-shadow: $dc-glow-md;
+/* ----- author sidebar: portrait, name, plain links ----- */
+.sidebar .author__avatar img { padding: 0; border: 0; box-shadow: none; }
+.sidebar .author__name {
+  font-family: "VT323", "Courier New", monospace;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;                 // title and name stay on one line
+  color: $dc-ink;
 }
-
-.author__name { font-family: "VT323", "Courier New", monospace; }
-.author__bio  { color: $dc-ink-muted; }
+.sidebar .author__bio { font-size: 0.9375rem; line-height: 1.45; color: $dc-ink-muted; }
 
 .author__urls {
-  background: $dc-surface;
-  border: 1px solid $dc-border;
-  box-shadow: $dc-glow-sm;
+  background: $dc-surface;             // small screens: drops down from the Follow button
+  border: 0;
+  box-shadow: 0 8px 32px #000;
 
-  &:before { border-color: $dc-border transparent; }
-  &:after  { border-color: $dc-surface transparent; }
+  &:before, &:after { display: none; }
 
-  a {
-    color: $dc-ink;
-    &:hover { color: $dc-glow; text-decoration: none; }
+  li { margin: 0; padding: 0.25rem 0; font-size: 0.9375rem; line-height: 1.4; color: $dc-soft; }
+  a { display: inline; margin: 0; padding: 0; font-size: 0.9375rem; color: $dc-soft;
+    &:visited { color: $dc-soft; }
+    &:hover { color: #fff; }
   }
-
-  .fa, .fab, .fas, .far, .ai { color: $dc-glow; }
+  .fa, .fab, .fas, .far, .ai { width: 1.25em; margin-right: 0.4em; text-align: center; color: $dc-ink-muted; }
 }
 
 /* ----- blockquotes: cyan glow rail ----- */
@@ -214,35 +321,111 @@ tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
   color: $dc-ink;
 }
 
-/* ----- custom publications list (assets/css/publication_main.css) -----
-   Uses !important to win over publication_main.css, which the publications
-   page loads after main.css. */
-.publication {
-  padding-bottom: 48px;
-
-  // wider gap between the floated teaser image and the text (inline style is 10px)
-  img {
-    margin-right: 32px !important;
-    margin-bottom: 10px;
-  }
-
-  .title {
-    font-family: "VT323", "Courier New", monospace;
-    font-size: 1.35em;
-    letter-spacing: 0.01em;
-    color: $dc-ink !important;
-    text-shadow: $dc-text-glow;
-  }
-  .authors { color: $dc-ink-muted !important; }
-  .tag a { color: $dc-glow; }
+/* ----- publications -----
+   Every teaser sits in the same 16:9 frame and throws its own light on the
+   page: --light-a / --light-b are sampled from the left and right half of the
+   image and set on each entry. */
+.pub {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: 20rem minmax(0, 1fr);
+  grid-column-gap: 2.5rem;
+  align-items: start;
+  margin: 0 0 3.5rem;
 }
-span.venue,
-span.venue a:link,
-span.venue a:visited { color: #7fd6c0 !important; } // soft teal, on-theme
-span.highlight,
-span.highlight a:link,
-span.highlight a:visited { color: #ff9ab0 !important; }
-span.award { color: #ff9ab0 !important; }
+
+.pub__media {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -22%; right: -14%; bottom: -26%; left: -14%;
+    background:
+      radial-gradient(closest-side at 32% 50%, var(--light-a), transparent),
+      radial-gradient(closest-side at 68% 50%, var(--light-b), transparent);
+    filter: blur(20px);
+    opacity: 0.6;
+    transition: opacity 0.4s ease;
+  }
+
+  img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: #000; }
+}
+.pub:hover .pub__media::before { opacity: 0.85; }
+.pub__media--figure img { padding: 0.6rem; object-fit: contain; background: #E9ECEE; }
+.pub__media--fit img { object-fit: contain; }
+.pub__media--natural img { height: auto; aspect-ratio: auto; }   // keeps the picture's own shape: for teasers with labels at the edges
+
+/* still pictures that play on hover (assets/js/hover-clips.js) */
+.clip {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+
+  img { position: relative; z-index: 1; transition: opacity 0.25s ease; }
+  video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+
+  // small play mark: says "there is a clip here"
+  &::after {
+    content: "";
+    position: absolute; z-index: 2; right: 0.7rem; bottom: 0.7rem;
+    width: 1.75rem; height: 1.75rem; border-radius: 50%;
+    background: rgba(5, 6, 7, 0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M11 8.5v11l9-5.5z' fill='%23E8ECEF'/%3E%3C/svg%3E") center / 100% no-repeat;
+    transition: opacity 0.25s ease;
+  }
+  &.is-playing img, &.is-playing::after { opacity: 0; }
+}
+.pub__media--fit .clip video { object-fit: contain; }
+
+.pub .pub__title {
+  margin: 0 0 0.5rem;
+  font-family: $sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: $dc-ink;
+
+  a, a:visited { color: inherit; }
+  a:hover { color: $dc-glow; text-decoration: none; }
+}
+.pub .pub__authors,
+.pub .pub__venue,
+.pub .pub__award { margin: 0 0 0.15rem; font-size: 0.9375rem; line-height: 1.5; }
+.pub .pub__authors { b { font-weight: 500; } a, a:visited { color: inherit; } a:hover { color: #fff; } }
+.pub .pub__venue { color: $dc-ink-muted; a, a:visited { color: inherit; } a:hover { color: #fff; } }
+.pub .pub__award { font-weight: 500; color: $dc-ink; }
+.pub .pub__abstract { margin: 0.7rem 0 0; font-size: 0.9375rem; line-height: 1.6; max-width: 66ch; }
+.pub .pub__links { margin: 0.7rem 0 0; font-size: 0.9375rem; a, span { margin-right: 1.25rem; } span { color: $dc-ink-muted; } }
+.pub .pub__caption { margin: 0.6rem 0 0; font-size: 0.8125rem; line-height: 1.45; color: $dc-ink-muted; }
+
+/* key terms: a marker stroke is drawn under them while the entry is hovered */
+.kw {
+  padding: 0.1em;
+  margin: 0 -0.1em;
+  border-radius: 2px;
+  color: inherit;
+  background: linear-gradient(rgba(143, 224, 240, 0.24), rgba(143, 224, 240, 0.24)) no-repeat 0 0 / 0% 100%;
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+  transition: background-size 0.35s ease, color 0.2s ease;
+}
+.pub:hover .kw,
+.pub:focus-within .kw { color: #fff; background-size: 100% 100%; }
+@media (hover: none) { .kw { color: $dc-ink; } }      // touch screens: no hover, so keep them brighter
+
+/* featured: pictures first, two across */
+.pub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-gap: 4rem 2.5rem;
+
+  .pub { display: block; margin: 0; }
+  .pub__body { margin-top: 1.4rem; }
+}
+
 
 /* ----- the "Technical art" cross-link pill in the about page ----- */
 .dc-techart-link {
@@ -272,84 +455,74 @@ span.award { color: #ff9ab0 !important; }
 }
 
 /* ==========================================================================
-   INTERACTIVE HOVER HIGHLIGHT (inspired by the rf4xr / Hype-XR workshop pages)
-   Hovering a paragraph or list item gives it a soft cyan highlight. Equal
-   padding + negative margin keeps text in place (no layout shift on hover).
+   PAGE FRAME: nav, sidebar and content share one centred measure
    ========================================================================== */
-.page__content p,
-.page__content li,
-.archive p,
-.archive li {
-  padding: 0.15em 0.5em;
-  margin-left: -0.5em;
-  margin-right: -0.5em;
-  border-radius: 6px;
-  transition: background 0.2s ease, box-shadow 0.2s ease;
-}
-.page__content p:hover,
-.page__content li:hover,
-.archive p:hover,
-.archive li:hover {
-  background: rgba(143, 224, 240, 0.08);
-  box-shadow: inset 0 0 0 1px rgba(143, 224, 240, 0.14);
-}
+#main { max-width: $dc-measure; margin-top: 2.5rem; padding: 0 $dc-gutter; }
 
-/* ==========================================================================
-   WIDER CONTENT — reclaim the empty right-sidebar slot on large screens
-   so text expands horizontally instead of leaving a big right margin.
-   ========================================================================== */
+.archive, .page { margin-bottom: 5rem; }
+
 @media (min-width: 925px) {            // $large breakpoint
-  #main { max-width: 1500px; }
+  #main {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    grid-column-gap: 4rem;
+    align-items: start;
 
-  .page,
-  .archive {
-    width: auto !important;
-    float: none !important;
-    overflow: hidden;                  // BFC: fill the width beside the floated sidebar
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    padding-left: 2.5em;
+    &::before, &::after { display: none; }
+  }
+  .sidebar.sticky { top: 2.5rem; float: none; width: auto; margin: 0; padding: 0; }
+  .sidebar .author__avatar { display: block; width: auto; }
+  .sidebar .author__avatar img { display: block; width: 10.5rem; max-width: none; margin: 0 auto; }
+  .sidebar .author__content { display: block; width: auto; padding: 0; text-align: center; }
+  .sidebar .author__name { margin: 1.1rem 0 0.5rem; font-size: 1.375rem; }   // 19 characters = the portrait's width
+  .sidebar .author__bio { margin: 0 0 1.25rem; font-size: 0.875rem; }
+  .author__urls { padding: 0; background: none; box-shadow: none; }
+
+  .page, .archive { grid-column: 2; float: none; width: auto; padding: 0; }
+  .page { margin-left: 0; margin-right: 0; }
+}
+
+@media (max-width: 924px) {
+  .sidebar { position: relative; z-index: 10; }   // the Follow menu opens over the page
+  .page__content .dream { margin-top: 0; }
+  #main .archive, #main .page { padding-top: 1.25rem; }   // air between the profile and the first item
+  .author__avatar { width: 3.5rem; }
+  .sidebar .author__bio { margin-top: 0.3rem; }
+  .author__content { padding-right: 1rem; }
+  .author__urls { padding: 0.75rem 1.25rem; border-radius: 6px; }
+  .author__urls-wrapper .btn {
+    padding: 0.35rem 0.8rem;
+    font-family: $sans-serif; font-size: 0.875rem; font-weight: 400; letter-spacing: 0; text-transform: none;
+    color: $dc-soft; background: none; border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: none;
   }
 }
 
-/* ==========================================================================
-   MOBILE / SMALL SCREENS
-   ========================================================================== */
-@media (max-width: 600px) {
+@media (max-width: 1100px) {
+  .pub { grid-template-columns: 15rem minmax(0, 1fr); grid-column-gap: 1.75rem; }
+}
 
-  /* publication teasers: stop floating, go full-width and stack above the text
-     (the source uses inline float + fixed pixel heights, hence !important) */
-  .publication {
-    padding-bottom: 32px;
+@media (max-width: 700px) {
+  .page .page__title, .archive .page__title { margin-bottom: 1.5rem; font-size: 2.75rem; }
+  .page__content h2, .archive > h2 { margin-top: 3.5rem; font-size: 2rem; }
+  .page__content .lead { font-size: 1.1875rem; }
 
-    img {
-      float: none !important;
-      display: block;
-      width: 100% !important;
-      max-width: 420px;
-      height: auto !important;
-      margin: 0 auto 14px !important;
-    }
+  .page__content .dream { margin: 0 -0.75rem 1.25rem; }
+  .pub__media::before { right: -1.5rem; left: -1.5rem; }   // the glow must not be wider than the screen
 
-    .title { font-size: 1.5em; }
-    .offset-1, .offset-2 { padding-top: 0 !important; }
-  }
+  .pub, .pub-grid { display: block; }
+  .pub, .pub-grid .pub { margin-bottom: 3.25rem; }
+  .pub__body, .pub-grid .pub__body { margin-top: 1.1rem; }
 
-  /* keep long titles/links from forcing horizontal scroll */
-  .page__content {
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-  }
-  .page__content a { word-break: break-word; }
+  .page__content dl, .archive dl { display: block; dt { margin-bottom: 0.1rem; } dd::before { top: -2.2rem; right: -0.75rem; left: -0.75rem; } }
+  .page__content .more { margin-left: 0; }
 
-  /* code/pre scroll instead of overflowing the viewport */
+  .page__content, .archive { overflow-wrap: break-word; }
   pre, .highlight { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
 
-  /* tap-friendly nav spacing */
-  .greedy-nav .visible-links a { padding: 0.35em 0; }
-
-  /* slightly tighter display headings so they don't wrap awkwardly */
-  h1, .page__title { font-size: 2.2em; }
+@media (prefers-reduced-motion: reduce) {
+  .pub__media::before, .clip img, .clip::after, .kw,
+  dl dt, dl dd, dl dd::before, dl dd strong { transition: none !important; }
 }
 
 /* avatar a touch smaller on phones so the bio sits higher */

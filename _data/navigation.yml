@@ -5,6 +5,8 @@ main:
     url: /featured_works/
   - title: "All Research Work"
     url: /publications/
+  - title: "Projects"
+    url: /projects/
   - title: "News"
     url: /news/
   - title: "Technical Art ↗"
