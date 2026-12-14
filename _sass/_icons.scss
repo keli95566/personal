@@ -1,0 +1,12 @@
+/* Icons: the few this site uses come as two very small files. Any other Font Awesome icon still works:
+   the browser then fetches the full font declared in vendor/font-awesome. */
+@font-face {
+  font-family: "Font Awesome 5 Free"; font-style: normal; font-weight: 900;
+  src: url("../fonts/fa-solid-900-used.woff2") format("woff2");
+  unicode-range: U+F02C, U+F041, U+F07C, U+F084, U+F0C1, U+F0E0, U+F110, U+F121, U+F133, U+F143, U+F19D;
+}
+@font-face {
+  font-family: "Font Awesome 5 Brands"; font-style: normal; font-weight: normal;
+  src: url("../fonts/fa-brands-400-used.woff2") format("woff2");
+  unicode-range: U+F081, U+F082, U+F08C, U+F099, U+F09A, U+F09B, U+F0D2, U+F167, U+F169, U+F16C, U+F16D, U+F16E, U+F171, U+F174, U+F180, U+F18A, U+F1B7, U+F1BE, U+F1CA, U+F1CB, U+F203, U+F266, U+F2B3, U+F397, U+F4F8;
+}

@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "News & Activities"
+description: "News, invited talks, and activities of Ke Li, mixed reality researcher at the University of Hamburg"
 permalink: /news/
 author_profile: true
 hide_title: true

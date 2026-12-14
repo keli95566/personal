@@ -8,14 +8,14 @@ redirect_from:
   - /about/
   - /about.html
 ---
-<figure class="dream">
-  <img src="{{ site.baseurl }}/images/research_banner.webp" width="1560" height="440" alt="My research in one picture: a person wearing a mixed reality headset and a virtual agent on either side of a particle accelerator tunnel, where a robot arm reaches up to a glowing butterfly">
+<figure class="dream" data-layers="{{ site.baseurl }}/images/banner/">
+  <img src="{{ site.baseurl }}/images/research_banner.webp" srcset="{{ site.baseurl }}/images/research_banner_780.webp 780w, {{ site.baseurl }}/images/research_banner_1100.webp 1100w, {{ site.baseurl }}/images/research_banner.webp 1560w" sizes="(max-width: 767px) calc(100vw - 1.5rem), 704px" width="1560" height="440" fetchpriority="high" alt="My research in one picture: a person wearing a mixed reality headset and a virtual agent on either side of a particle accelerator tunnel, where a robot arm reaches up to a glowing butterfly">
 </figure>
 
-I am a mixed reality researcher with a strong technical background. I work on immersive head-mounted displays, [radiance field rendering](https://github.com/uhhhci/immersive-ngp), embodied intelligent virtual agents, and human–robot interaction.
+I am a mixed reality researcher with a strong technical background. I work on <mark class="kw">immersive head-mounted displays</mark>, [radiance field rendering](https://github.com/uhhhci/immersive-ngp){: .kw}, <mark class="kw">embodied intelligent virtual agents</mark>, and <mark class="kw">human–robot interaction</mark>.
 {: .lead}
 
-I am actively exploring roles as a research scientist, research engineer, mixed or virtual reality developer, or AI developer, in both academia and industry. I'm also always open to collaborations in mixed reality, visual computing, computer graphics, and AI research. Write to me at [keli95566@gmail.com](mailto:keli95566@gmail.com).
+I am actively exploring roles as a <mark class="kw">research scientist</mark>, <mark class="kw">research engineer</mark>, <mark class="kw">mixed or virtual reality developer</mark>, or <mark class="kw">AI developer</mark>, in both academia and industry. I'm also always open to <mark class="kw">collaborations</mark> in mixed reality, visual computing, computer graphics, and AI research. Write to me at [keli95566@gmail.com](mailto:keli95566@gmail.com).
 
 ## Recent news
 

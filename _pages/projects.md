@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Projects"
+description: "Research projects Ke Li works on in mixed reality, AI agents, and robotics"
 permalink: /projects/
 author_profile: true
 hide_title: true

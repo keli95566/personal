@@ -1,5 +1,5 @@
-/* Pictures with a data-clip stay still and play their short clip on hover.
-   Touch screens: tap to play, tap again to stop. Keyboard: plays while the card's link has focus.
+/* Pictures with a data-clip stay still and play their short clip while the mouse is anywhere on
+   their item, text included. Touch screens: tap the picture to play, tap again to stop. Keyboard: plays while the card's link has focus.
    Only one clip plays at a time, and a clip is downloaded only when it is first needed. */
 (function () {
   var current = null;
@@ -41,17 +41,18 @@
     img.parentNode.insertBefore(clip, img);
     clip.appendChild(img);
 
-    clip.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') play(clip); });
-    clip.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') stop(clip); });
+    var card = clip.closest('.pub');
+    var area = card || clip;
+    area.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') play(clip); });
+    area.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') stop(clip); });
     clip.addEventListener('pointerup', function (e) {
       if (e.pointerType !== 'touch') return;
       if (current === clip) stop(clip); else play(clip);
     });
 
-    var card = clip.closest('.pub');
     if (card) {
       card.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) play(clip); });
-      card.addEventListener('focusout', function () { stop(clip); });
+      card.addEventListener('focusout', function () { if (!card.matches(':hover')) stop(clip); });
     }
   });
 })();

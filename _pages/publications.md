@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Research"
+description: "All publications by Ke Li, mixed reality researcher at the University of Hamburg"
 permalink: /publications/
 author_profile: true
 hide_title: true

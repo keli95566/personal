@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Featured Publications"
+description: "Selected papers by Ke Li on mixed reality, 3D Gaussian splatting, virtual humans, and human–robot interaction"
 permalink: /featured_works/
 author_profile: true
 hide_title: true

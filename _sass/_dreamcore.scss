@@ -99,6 +99,25 @@ a,
   .lead { margin-bottom: 1.25rem; max-width: 34em; font-size: 1.25rem; line-height: 1.5; color: $dc-ink; }
 }
 
+// an even band of light: same fade left and right (top and bottom are faded by a mask)
+@mixin light-band {
+  background: linear-gradient(90deg, transparent, rgba(120, 180, 225, 0.025) 7%, rgba(120, 180, 225, 0.075) 16%, rgba(120, 180, 225, 0.115) 28%, rgba(120, 180, 225, 0.13) 40%, rgba(120, 180, 225, 0.13) 60%, rgba(120, 180, 225, 0.115) 72%, rgba(120, 180, 225, 0.075) 84%, rgba(120, 180, 225, 0.025) 93%, transparent);
+}
+
+@mixin light-band-mask {
+  -webkit-mask-image: linear-gradient(transparent, rgba(0, 0, 0, 0.35) 0.45rem, #000 1.3rem, #000 calc(100% - 1.3rem), rgba(0, 0, 0, 0.35) calc(100% - 0.45rem), transparent);
+          mask-image: linear-gradient(transparent, rgba(0, 0, 0, 0.35) 0.45rem, #000 1.3rem, #000 calc(100% - 1.3rem), rgba(0, 0, 0, 0.35) calc(100% - 0.45rem), transparent);
+}
+
+// a fine line that draws itself under key words on hover
+@mixin key-line {
+  padding-bottom: 0.1em;
+  background: linear-gradient(rgba(143, 224, 240, 0.75), rgba(143, 224, 240, 0.75)) no-repeat 0 100% / 0% 1px;
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+  transition: background-size 0.45s ease, color 0.35s ease;
+}
+
 /* ----- dated lists (news, experience, funding): dates left, text right ----- */
 .page__content dl, .archive dl {
   display: grid;
@@ -111,42 +130,32 @@ a,
   dd ul { margin: 0.3rem 0 0; padding-left: 1.1em; }
   dd li { margin: 0 0 0.3rem; }
 
-  // hover: the row lights up the way a publication does. The light belongs to the dd and reaches left under the date.
-  dt { position: relative; z-index: 1; transition: color 0.25s ease, text-shadow 0.25s ease; }
+  // hover: the text lifts a little and a faint light without edges appears behind it. It belongs to the dd and reaches left under the date.
+  dt { position: relative; z-index: 1; transition: color 0.35s ease; }
   dd {
     position: relative;
     z-index: 0;
-    transition: color 0.25s ease;
+    transition: color 0.35s ease;
 
     &::before {
       content: "";
       position: absolute;
       z-index: -1;
       top: -0.575rem; right: -1.5rem; bottom: -0.575rem; left: -10rem;
-      border-radius: 6px;
-      background:
-        radial-gradient(22rem 100% at 0 50%, rgba(143, 224, 240, 0.17), transparent),
-        linear-gradient(90deg, rgba(74, 107, 216, 0.16), transparent 85%);
+      @include light-band;
+      @include light-band-mask;
       opacity: 0;
-      transition: opacity 0.3s ease;         // it also catches the mouse, so there is no dark gap between rows
+      transition: opacity 0.45s ease;        // it also catches the mouse, so there is no dark gap between rows
     }
-    strong {
-      padding: 0.1em;
-      margin: 0 -0.1em;
-      border-radius: 2px;
-      background: linear-gradient(rgba(143, 224, 240, 0.24), rgba(143, 224, 240, 0.24)) no-repeat 0 0 / 0% 100%;
-      -webkit-box-decoration-break: clone;
-              box-decoration-break: clone;
-      transition: background-size 0.35s ease;
-    }
+    strong { @include key-line; }
   }
 }
 @mixin dated-row-lit {
   color: $dc-ink;
   &::before { opacity: 1; }
-  strong { background-size: 100% 100%; }
+  strong { color: #fff; background-size: 100% 1px; }
 }
-@mixin dated-date-lit { color: $dc-glow; text-shadow: $dc-text-glow; }
+@mixin dated-date-lit { color: $dc-glow; }
 
 @media (hover: hover) {
   .page__content dl, .archive dl {
@@ -170,8 +179,54 @@ a,
 
   img { display: block; width: 100%; height: auto; border-radius: 0; }
 }
+.page__content .dream[data-layers] {
+  position: relative;
+
+  > img { will-change: transform; }       // lands on the same pixels as the layers that replace it
+}
+.dream__layers {                          // the same picture in four depths, see follow-mouse.js
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  pointer-events: none;
+
+  img { position: absolute; top: 0; left: 0; will-change: transform; }
+  .dream__butterfly { mix-blend-mode: screen; transform-origin: 36.6% 21.6%; }
+}
 .page__content .dream ~ .lead,
-.page__content .dream ~ .lead + p { max-width: 44rem; }
+.page__content .dream ~ .lead + p {
+  position: relative;
+  z-index: 0;
+  max-width: 44rem;
+  transition: color 0.35s ease;
+
+  &::before {                             // the same light as behind the news entries
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -0.625rem; right: -1.5rem; bottom: -0.625rem; left: -1.5rem;
+    @include light-band;
+    @include light-band-mask;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+}
+// a topic that is also a link looks like the other topics, and turns cyan only under the mouse
+.page__content .lead a.kw {
+  &, &:visited { color: inherit; text-decoration: none; }
+  &:hover, &:focus-visible { color: $dc-glow !important; }
+}
+@mixin intro-lit($text) {
+  color: $text;
+  &::before { opacity: 1; }
+  .kw { color: #fff; background-size: 100% 1px; }
+}
+.page__content .dream ~ .lead:focus-within { @include intro-lit(#fff); }
+.page__content .dream ~ .lead + p:focus-within { @include intro-lit($dc-ink); }
+@media (hover: hover) {
+  .page__content .dream ~ .lead:hover { @include intro-lit(#fff); }
+  .page__content .dream ~ .lead + p:hover { @include intro-lit($dc-ink); }
+}
 
 /* ----- masthead / navigation ----- */
 .masthead {
@@ -221,7 +276,24 @@ a,
 }
 
 /* ----- author sidebar: portrait, name, plain links ----- */
-.sidebar .author__avatar img { padding: 0; border: 0; box-shadow: none; }
+.sidebar .author__avatar img { position: relative; height: auto; padding: 0; border: 0; box-shadow: none; }
+.sidebar div.author__avatar {
+  position: relative;
+
+  &::before {                             // light behind the portrait, on the side of the mouse
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(143, 224, 240, 0.5);   // filled, so no dark gap opens as the portrait leans
+    filter: blur(13px);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    transform: translate(var(--x, 0), var(--y, 0)) scale(0.97);
+    pointer-events: none;
+  }
+}
+@media (hover: hover) { .sidebar div.author__avatar:hover::before { opacity: 1; } }
 .sidebar .author__name {
   font-family: "VT323", "Courier New", monospace;
   font-size: 1.5rem;
@@ -240,9 +312,35 @@ a,
   &:before, &:after { display: none; }
 
   li { margin: 0; padding: 0.25rem 0; font-size: 0.9375rem; line-height: 1.4; color: $dc-soft; }
-  a { display: inline; margin: 0; padding: 0; font-size: 0.9375rem; color: $dc-soft;
+  a {                                     // the whole row is the link, so there are no gaps between rows
+    position: relative;
+    z-index: 0;
+    display: block;
+    margin: -0.25rem 0;
+    padding: 0.25rem 0;
+    font-size: 0.9375rem;
+    color: $dc-soft;
+    transition: color 0.35s ease;
+
+    &::before {                           // the same light as behind the news entries
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0; right: -1rem; bottom: 0; left: -1rem;
+      @include light-band;
+      -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent);
+              mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent);
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    i { transition: color 0.35s ease; }
     &:visited { color: $dc-soft; }
-    &:hover { color: #fff; }
+    &:hover, &:focus-visible {
+      color: #fff;
+      text-decoration: none;
+      &::before { opacity: 1; }
+      i { color: $dc-glow; }
+    }
   }
   .fa, .fab, .fas, .far, .ai { width: 1.25em; margin-right: 0.4em; text-align: center; color: $dc-ink-muted; }
 }
@@ -401,19 +499,10 @@ tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
 .pub .pub__links { margin: 0.7rem 0 0; font-size: 0.9375rem; a, span { margin-right: 1.25rem; } span { color: $dc-ink-muted; } }
 .pub .pub__caption { margin: 0.6rem 0 0; font-size: 0.8125rem; line-height: 1.45; color: $dc-ink-muted; }
 
-/* key terms: a marker stroke is drawn under them while the entry is hovered */
-.kw {
-  padding: 0.1em;
-  margin: 0 -0.1em;
-  border-radius: 2px;
-  color: inherit;
-  background: linear-gradient(rgba(143, 224, 240, 0.24), rgba(143, 224, 240, 0.24)) no-repeat 0 0 / 0% 100%;
-  -webkit-box-decoration-break: clone;
-          box-decoration-break: clone;
-  transition: background-size 0.35s ease, color 0.2s ease;
-}
+/* key terms: they brighten and get a fine line while the entry is hovered */
+.kw { @include key-line; color: inherit; }
 .pub:hover .kw,
-.pub:focus-within .kw { color: #fff; background-size: 100% 100%; }
+.pub:focus-within .kw { color: #fff; background-size: 100% 1px; }
 @media (hover: none) { .kw { color: $dc-ink; } }      // touch screens: no hover, so keep them brighter
 
 /* featured: pictures first, two across */
@@ -486,7 +575,7 @@ tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
   .sidebar { position: relative; z-index: 10; }   // the Follow menu opens over the page
   .page__content .dream { margin-top: 0; }
   #main .archive, #main .page { padding-top: 1.25rem; }   // air between the profile and the first item
-  .author__avatar { width: 3.5rem; }
+  .author__avatar { width: 3.5rem; min-width: 3.5rem; }   // the name must not squeeze it away on narrow phones
   .sidebar .author__bio { margin-top: 0.3rem; }
   .author__content { padding-right: 1rem; }
   .author__urls { padding: 0.75rem 1.25rem; border-radius: 6px; }
@@ -495,6 +584,18 @@ tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
     font-family: $sans-serif; font-size: 0.875rem; font-weight: 400; letter-spacing: 0; text-transform: none;
     color: $dc-soft; background: none; border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: none;
   }
+}
+
+// narrow phones: portrait, name and Follow button share one row
+@media (max-width: 389px) {
+  .sidebar .author__name { font-size: 1.25rem; }
+  .author__content { padding-right: 0.75rem; }
+}
+@media (max-width: 355px) {
+  .author__avatar { width: 2.75rem; min-width: 2.75rem; }
+  .sidebar .author__name { font-size: 1.125rem; }
+  .author__content { padding-right: 0.5rem; padding-left: 0.65rem; }
+  .author__urls-wrapper .btn { padding: 0.3rem 0.65rem; }
 }
 
 @media (max-width: 1100px) {
@@ -522,7 +623,10 @@ tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
 
 @media (prefers-reduced-motion: reduce) {
   .pub__media::before, .clip img, .clip::after, .kw,
-  dl dt, dl dd, dl dd::before, dl dd strong { transition: none !important; }
+  dl dt, dl dd, dl dd::before, dl dd strong,
+  .author__urls a, .author__urls a::before, .author__urls a i,
+  div.author__avatar::before,
+  .dream ~ .lead, .dream ~ .lead::before, .dream ~ .lead + p, .dream ~ .lead + p::before { transition: none !important; }
 }
 
 /* avatar a touch smaller on phones so the bio sits higher */
