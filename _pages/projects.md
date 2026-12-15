@@ -9,7 +9,7 @@ hide_title: true
 
 <article class="pub" style="--light-a: #3f6d96; --light-b: #1f7f88">
   <div class="pub__media">
-    <img src="../images/stills/living_laboratory.webp" data-clip="../images/clips/xrai_frog_scan.mp4" alt="Illustration: a researcher in a cleanroom suit and mixed reality headset aligns laser optics while an AI assistant shows the beam profile beside the experiment" fetchpriority="high">
+    <img src="../images/stills/living_laboratory.webp" srcset="../images/stills/living_laboratory_640.webp 640w, ../images/stills/living_laboratory.webp 1024w" sizes="(max-width: 700px) calc(100vw - 3rem), (max-width: 1100px) 15rem, 20rem" data-clip="../images/clips/xrai_frog_scan.mp4" alt="Illustration: a researcher in a cleanroom suit and mixed reality headset aligns laser optics while an AI assistant shows the beam profile beside the experiment" fetchpriority="high">
     <p class="pub__caption">Cover: illustration of the vision. Clip: the X-RAI prototype in the lab, running a FROG scan (a laser pulse measurement)</p>
   </div>
   <div class="pub__body">
@@ -23,7 +23,7 @@ hide_title: true
 
 <article class="pub" style="--light-a: #928075; --light-b: #59514b">
   <div class="pub__media pub__media--natural">
-    <img src="../images/stills/omenxr_teaser.webp" width="1000" height="790" alt="OmenXR concept: a headset user sees, hears, feels, and smells a reconstructed industrial site, while a robot captures the physical environment" loading="lazy">
+    <img src="../images/stills/omenxr_teaser.webp" srcset="../images/stills/omenxr_teaser_640.webp 640w, ../images/stills/omenxr_teaser.webp 1000w" sizes="(max-width: 700px) calc(100vw - 3rem), (max-width: 1100px) 15rem, 20rem" width="1000" height="790" alt="OmenXR concept: a headset user sees, hears, feels, and smells a reconstructed industrial site, while a robot captures the physical environment">
   </div>
   <div class="pub__body">
     <h2 class="pub__title"><a href="https://www.immersion.fr/en/omenxr-recreating-real-world-environments-in-extended-reality-for-remote-collaboration/">OmenXR: On-the-fly MultisEnsory collaboratioN in eXtended Reality</a></h2>
@@ -35,7 +35,7 @@ hide_title: true
 
 <article class="pub" style="--light-a: #4a5a8c; --light-b: #2f5f96">
   <div class="pub__media">
-    <img src="../images/stills/presence_eu.webp" alt="PRESENCE logo above the European Union emblem with the words Funded by the European Union" loading="lazy">
+    <img src="../images/stills/presence_eu.webp" srcset="../images/stills/presence_eu_640.webp 640w, ../images/stills/presence_eu.webp 1200w" sizes="(max-width: 700px) calc(100vw - 3rem), (max-width: 1100px) 15rem, 20rem" alt="PRESENCE logo above the European Union emblem with the words Funded by the European Union">
   </div>
   <div class="pub__body">
     <h2 class="pub__title"><a href="https://presence-xr.eu/">PRESENCE: a toolset for hyper-realistic and XR-based human–human and human–machine interactions</a></h2>
@@ -62,7 +62,7 @@ hide_title: true
 {% comment %} Hidden for now: delete this line and the endcomment line to show the project again
 <article class="pub" style="--light-a: #384c57; --light-b: #2160a5">
   <div class="pub__media pub__media--figure">
-    <img src="../images/stills/hrc_design_space.webp" alt="Design space diagram for human-robot collaboration in large-scale infrastructures" loading="lazy">
+    <img src="../images/stills/hrc_design_space.webp" srcset="../images/stills/hrc_design_space_640.webp 640w, ../images/stills/hrc_design_space.webp 957w" sizes="(max-width: 700px) calc(100vw - 3rem), (max-width: 1100px) 15rem, 20rem" alt="Design space diagram for human-robot collaboration in large-scale infrastructures" loading="lazy">
   </div>
   <div class="pub__body">
     <h2 class="pub__title">Towards the Accelerator Metaverse: Spatial Computing Interfaces for Crossmodal Human-Robot Collaboration in Accelerators</h2>

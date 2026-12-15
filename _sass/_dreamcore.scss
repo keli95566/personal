@@ -109,14 +109,9 @@ a,
           mask-image: linear-gradient(transparent, rgba(0, 0, 0, 0.35) 0.45rem, #000 1.3rem, #000 calc(100% - 1.3rem), rgba(0, 0, 0, 0.35) calc(100% - 0.45rem), transparent);
 }
 
-// a fine line that draws itself under key words on hover
-@mixin key-line {
-  padding-bottom: 0.1em;
-  background: linear-gradient(rgba(143, 224, 240, 0.75), rgba(143, 224, 240, 0.75)) no-repeat 0 100% / 0% 1px;
-  -webkit-box-decoration-break: clone;
-          box-decoration-break: clone;
-  transition: background-size 0.45s ease, color 0.35s ease;
-}
+// Hover light comes on only when the mouse rests for a moment, so it doesn't flicker
+// across rows while someone reads. It goes off at once.
+$dc-dwell: 0.25s;
 
 /* ----- dated lists (news, experience, funding): dates left, text right ----- */
 .page__content dl, .archive dl {
@@ -147,15 +142,14 @@ a,
       opacity: 0;
       transition: opacity 0.45s ease;        // it also catches the mouse, so there is no dark gap between rows
     }
-    strong { @include key-line; }
   }
 }
 @mixin dated-row-lit {
   color: $dc-ink;
-  &::before { opacity: 1; }
-  strong { color: #fff; background-size: 100% 1px; }
+  transition-delay: $dc-dwell;
+  &::before { opacity: 1; transition-delay: $dc-dwell; }
 }
-@mixin dated-date-lit { color: $dc-glow; }
+@mixin dated-date-lit { color: $dc-glow; transition-delay: $dc-dwell; }
 
 @media (hover: hover) {
   .page__content dl, .archive dl {
@@ -218,8 +212,8 @@ a,
 }
 @mixin intro-lit($text) {
   color: $text;
-  &::before { opacity: 1; }
-  .kw { color: #fff; background-size: 100% 1px; }
+  transition-delay: $dc-dwell;
+  &::before { opacity: 1; transition-delay: $dc-dwell; }
 }
 .page__content .dream ~ .lead:focus-within { @include intro-lit(#fff); }
 .page__content .dream ~ .lead + p:focus-within { @include intro-lit($dc-ink); }
@@ -499,11 +493,22 @@ tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
 .pub .pub__links { margin: 0.7rem 0 0; font-size: 0.9375rem; a, span { margin-right: 1.25rem; } span { color: $dc-ink-muted; } }
 .pub .pub__caption { margin: 0.6rem 0 0; font-size: 0.8125rem; line-height: 1.45; color: $dc-ink-muted; }
 
-/* key terms: they brighten and get a fine line while the entry is hovered */
-.kw { @include key-line; color: inherit; }
-.pub:hover .kw,
-.pub:focus-within .kw { color: #fff; background-size: 100% 1px; }
-@media (hover: none) { .kw { color: $dc-ink; } }      // touch screens: no hover, so keep them brighter
+/* key terms: while the mouse rests on an item, all its key terms light up together with a soft glow.
+   The short pause means passing over the page lights nothing. No lines: they read as links. */
+mark.kw { padding: 0; color: inherit; background: none; }
+.kw, .page__content dd strong, .archive dd strong { transition: color 0.35s ease, text-shadow 0.35s ease; }
+@mixin key-lit {
+  color: #F2FDFF;                            // white with a breath of the cyan
+  text-shadow: 0 0 1px rgba(143, 224, 240, 0.9), 0 0 9px rgba(143, 224, 240, 0.8), 0 0 24px rgba(143, 224, 240, 0.45);
+  transition-delay: $dc-dwell;
+}
+@media (hover: hover) {
+  .pub:hover .kw,
+  .page__content dd:hover strong, .archive dd:hover strong,
+  .page__content .dream ~ .lead:hover .kw, .page__content .dream ~ .lead + p:hover .kw { @include key-lit; }
+}
+.pub:focus-within .kw, dd:focus-within strong, .lead:focus-within .kw, .lead + p:focus-within .kw { @include key-lit; }   // keyboard
+@media (hover: none) { mark.kw { color: $dc-ink; } }      // touch screens: no hover, so a little brighter all the time
 
 /* featured: pictures first, two across */
 .pub-grid {

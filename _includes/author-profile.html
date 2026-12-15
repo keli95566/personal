@@ -10,7 +10,8 @@
     {% if author.avatar contains "://" %}
     	<img src="{{ author.avatar }}" alt="{{ author.name }}">
     {% else %}
-    	<img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" width="480" height="480" alt="{{ author.name }}">
+    	{% if author.avatar == "avatar.webp" %}{% capture avatar_small %} srcset="{{ base_path }}/images/avatar_192.webp 192w, {{ base_path }}/images/avatar.webp 480w" sizes="(max-width: 924px) 3.5rem, 10.5rem"{% endcapture %}{% endif %}
+    	<img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}"{{ avatar_small }} class="author__avatar" width="480" height="480" alt="{{ author.name }}">
     {% endif %}
   </div>
 
